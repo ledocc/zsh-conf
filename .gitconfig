@@ -1,0 +1,64 @@
+[user]
+	name = David Callu
+	email = callu.david@gmail.com
+	signingkey = A080403A11819D15
+[core]
+	autocrlf = input
+	editor = $EDITOR
+	crlf = input
+[alias]
+
+#########################################
+# command alias
+        st = status
+	cm = commit
+	co = checkout
+        push-master = push origin master:master
+        push-develop = push origin develop:develop
+        push-tag = push --tags
+        push-after-release = "!f() { git push-master; git push-develop; git push-tag; }; f"
+        abbrev-commit = rev-list --max-count 1 --abbrev-commit HEAD
+        rev-count = rev-list --count HEAD
+#########################################
+# command w/ submodule alias
+        submodule-update = submodule update --init --recursive
+        pull-all = "!f() { git pull     \"$@\" && git submodule update --init --recursive; }; f"
+        co-all   = "!f() { git checkout \"$@\" && git submodule update --init --recursive; }; f"
+        clone-all = clone --recursive
+
+#########################################
+#log alias
+        lga = log --graph --abbrev-commit --decorate --format=format:'%C(bold blue)%h%C(reset) - %C(dim cyan)%aD%C(reset) %C(dim green)(%ar)%C(reset) - %C(dim white)%an%C(reset)%C(reverse red)%d%C(reset)%n%w(120,4,6)%C(dim black)%B%C(reset)' --all
+	lg = log --graph --abbrev-commit --decorate --format=format:'%C(bold blue)%h%C(reset) - %C(dim cyan)%aD%C(reset) %C(dim green)(%ar)%C(reset) - %C(dim white)%an%C(reset)%C(reverse red)%d%C(reset)%n%w(120,4,6)%C(dim black)%B%C(reset)'
+        bp=' big-picture -o ${PWD##*/}.pdf; xdg-open ${PWD##*/}.pdf &'
+
+[push]
+	default = simple
+[pull]
+	rebase = preserve
+[diff]
+	tool = kdiff3
+        submodule = log
+[merge]
+	tool = kdiff3
+[tar "xz"]
+	command = tar Jcvf
+[tar "txz"]
+	command = tar Jcvf
+[tar "tar.xz"]
+	command = xz -c
+[color]
+	ui = auto
+[gui]
+	fontui = -family \"DejaVu Sans\" -size 16 -weight normal -slant roman -underline 0 -overstrike 0
+	fontdiff = -family \"DejaVu Sans Mono\" -size 16 -weight normal -slant roman -underline 0 -overstrike 0
+	warndetachedcommit = true
+	tabsize = 4
+	spellingdictionary = en_US
+[status]
+	submodulesummary = 1
+[fetch]
+	recurseSubmodules = on-demand
+[submodule]
+	fetchJobs = 8
+	fetchJobs = 8
