@@ -1,29 +1,21 @@
 #!/bin/bash
+set -e
 
+. $(dirname $0)/shocc/shocc.sh
 
-THIS_SCRIPT_DIR=$(dirname $0)
-
-if [ "$(uname)" == "Darwin" ] && [ ! -e $(which realpath) ]
-then
-    echo "$(basename $0): error: realpath executable required."
-    echo "    install it with : brew install coreutils"
-fi
+THIS_SCRIPT_DIR=$(shocc__get_this_script_dir)
 
 ledocc__work__make_link()
 {
     local source=$1
-    local destination=${2:-${HOME}}
-    
-    [ "$(uname)" == "Linux" ]  && ln -ivsr ${THIS_SCRIPT_DIR}/${source} -t ${destination}
-    
-    if [ "$(uname)" == "Darwin" ]
-    then
-	THIS_SCRIPT_RESOLVED_DIR=$(realpath ${THIS_SCRIPT_DIR})
-	
-	ln -ivs ${THIS_SCRIPT_RESOLVED_DIR}/${source} ${destination}
-    fi
+    local destination=$2
+
+    [ "$(uname)" == "Linux" ] && ln -ivsr ${THIS_SCRIPT_DIR}/${source} -t ${destination}
+    [ "$(uname)" == "Darwin" ] && ln -ivs ${THIS_SCRIPT_DIR}/${source} ${destination}
+
+    return 0
 }
 
-ledocc__work__make_link .tmux.conf
-ledocc__work__make_link .tmux
-ledocc__work__make_link .gitconfig
+ledocc__work__make_link tmux/.tmux.conf ${HOME}
+ledocc__work__make_link tmux/.tmux ${HOME}
+ledocc__work__make_link git/.gitconfig ${HOME}

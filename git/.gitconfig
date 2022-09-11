@@ -10,27 +10,28 @@
 
 #########################################
 # command alias
-        st = status
+	st = status
 	cm = commit
 	co = checkout
-        push-master = push origin master:master
-        push-develop = push origin develop:develop
-        push-tag = push --tags
-        push-after-release = "!f() { git push-master; git push-develop; git push-tag; }; f"
-        abbrev-commit = rev-list --max-count 1 --abbrev-commit HEAD
-        rev-count = rev-list --count HEAD
+	push-master = push origin master:master
+	push-develop = push origin develop:develop
+	push-tag = push --tags
+	push-after-release = "!f() { git push-master; git push-develop; git push-tag; }; f"
+	abbrev-commit = rev-list --max-count 1 --abbrev-commit HEAD
+	rev-count = rev-list --count HEAD
+	shallow-clone = clone --depth 1
 #########################################
 # command w/ submodule alias
-        submodule-update = submodule update --init --recursive
-        pull-all = "!f() { git pull     \"$@\" && git submodule update --init --recursive; }; f"
-        co-all   = "!f() { git checkout \"$@\" && git submodule update --init --recursive; }; f"
-        clone-all = clone --recursive
-
+	submodule-update = submodule update --init --recursive
+	pull-all = "!f() { git pull     \"$@\" && git submodule update --init --recursive; }; f"
+	co-all   = "!f() { git checkout \"$@\" && git submodule update --init --recursive; }; f"
+	clone-all = clone --recursive
+	shallow-clone-all = clone --depth 1 --shallow-submodules --recurse-submodules
 #########################################
 #log alias
-        lga = log --graph --abbrev-commit --decorate --format=format:'%C(bold blue)%h%C(reset) - %C(dim cyan)%aD%C(reset) %C(dim green)(%ar)%C(reset) - %C(dim white)%an%C(reset)%C(reverse red)%d%C(reset)%n%w(120,4,6)%C(dim black)%B%C(reset)' --all
+	lga = log --graph --abbrev-commit --decorate --format=format:'%C(bold blue)%h%C(reset) - %C(dim cyan)%aD%C(reset) %C(dim green)(%ar)%C(reset) - %C(dim white)%an%C(reset)%C(reverse red)%d%C(reset)%n%w(120,4,6)%C(dim black)%B%C(reset)' --all
 	lg = log --graph --abbrev-commit --decorate --format=format:'%C(bold blue)%h%C(reset) - %C(dim cyan)%aD%C(reset) %C(dim green)(%ar)%C(reset) - %C(dim white)%an%C(reset)%C(reverse red)%d%C(reset)%n%w(120,4,6)%C(dim black)%B%C(reset)'
-        bp=' big-picture -o ${PWD##*/}.pdf; xdg-open ${PWD##*/}.pdf &'
+	bp=' big-picture -o ${PWD##*/}.pdf; xdg-open ${PWD##*/}.pdf &'
 
 [push]
 	default = simple
@@ -62,8 +63,15 @@
 [submodule]
 	fetchJobs = 8
 	fetchJobs = 8
+
 [filter "lfs"]
 	clean = git-lfs clean -- %f
 	smudge = git-lfs smudge -- %f
 	process = git-lfs filter-process
 	required = true
+
+# tig section
+[tig "bind"]
+	main = = !git commit --fixup=%(commit)
+	main = <ctrl-r> !git rebase --autosquash -i %(commit)
+
