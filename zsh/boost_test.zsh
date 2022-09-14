@@ -1,0 +1,6 @@
+#!/bin/zsh
+
+export BOOST_TEST_BUILD_INFO=1
+export BOOST_TEST_COLOR_OUTPUT=1
+export BOOST_TEST_LOG_LEVEL=message
+export BOOST_TEST_RANDOM=1
