@@ -1,10 +1,10 @@
 
 
-if [ ${is_darwin} ]
+if [[ ${is_darwin} -eq 1 ]]
 then
     export CLICOLOR=1
 
-elif [ ${is_linux} ]
+elif [[ ${is_linux} -eq 1 ]]
 then
     export LS_OPTIONS='--color=auto'
     eval "`dircolors`"
