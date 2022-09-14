@@ -1,9 +1,13 @@
 #!/bin/bash
 set -e
+#set -x
 
-. $(dirname $0)/shocc/shocc.sh
+THIS_SCRIPT_DIR=$(realpath ${BASH_SOURCE[0]%/*})
+THIS_SCRIPT_DIRNAME=$(basename ${THIS_SCRIPT_DIR})
 
-THIS_SCRIPT_DIR=$(shocc__get_this_script_dir)
+
+source ${THIS_SCRIPT_DIR}/shocc/shocc.sh
+
 
 ledocc__work__make_link()
 {
@@ -15,6 +19,13 @@ ledocc__work__make_link()
 
     return 0
 }
+
+if ! grep ${THIS_SCRIPT_DIRNAME}/source_all.zsh ~/.zshrc
+then
+    shocc__log "add \"source ${THIS_SCRIPT_DIR}/source_all.zsh\" on top of \"~/.zshrc\"."
+    sed -i "1s#^#source ${THIS_SCRIPT_DIR}/source_all.zsh\n#" ~/.zshrc
+fi
+
 
 ledocc__work__make_link tmux/.tmux.conf ${HOME}
 ledocc__work__make_link tmux/.tmux ${HOME}
