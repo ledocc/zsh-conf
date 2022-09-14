@@ -1,6 +1,7 @@
 
 ledocc_work_export__zsh__dir=$(shocc__real_dirname $0)
 
+source ${ledocc_work_export__zsh__dir}/00_detect_platform.zsh
 source ${ledocc_work_export__zsh__dir}/alias.zsh
 source ${ledocc_work_export__zsh__dir}/boost_test.zsh
 source ${ledocc_work_export__zsh__dir}/charles.zsh
