@@ -4,3 +4,6 @@
 [submodule "tmux/.tmux/plugins/tmux-yank"]
 	path = tmux/.tmux/plugins/tmux-yank
 	url = https://git::@github.com/tmux-plugins/tmux-yank
+[submodule "shocc"]
+	path = shocc
+	url = git@github.com:ledocc/shocc.git
