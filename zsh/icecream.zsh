@@ -8,8 +8,8 @@ PROCESSOR=$(uname -m)
 alias __icecc_get_gcc_version='/usr/bin/gcc --version | grep gcc | cut -d" " -f4'
 alias __icecc_get_clang_version='/usr/bin/clang --version | grep version | cut -d" " -f3'
 
-ICECC__GCC_VERSION=$(__icecc_get_gcc_version)
-ICECC__CLANG_VERSION=$(__icecc_get_clang_version)
+type gcc > /dev/null && ICECC__GCC_VERSION=$(__icecc_get_gcc_version)
+type clang > /dev/null && ICECC__CLANG_VERSION=$(__icecc_get_clang_version)
 
 ICECC__LOCAL_ENV_DIR=~/.icecc
 
