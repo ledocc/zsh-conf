@@ -41,4 +41,3 @@ ZSH_THEME_GIT_PROMPT_UNTRACKED="${git_cb} %{$fg[yellow]%}✭"
 # virtualenv settings
 ZSH_THEME_VIRTUALENV_PREFIX="${ob}$BG[014]"
 ZSH_THEME_VIRTUALENV_SUFFIX="${cb}─"
-

@@ -107,4 +107,3 @@ function cdi
 {
     __replace_and_change_directory cd_include src "$(pwd)" include
 }
-

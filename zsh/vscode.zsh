@@ -25,4 +25,3 @@ vscode__install()
     shocc__log_and_do "Remove previous Visual Studio Code installation." rm -rf ${VSCODE_DIR} || return 3
     shocc__log_and_do "Install new Visual Studio Code." mv -v ${extract_dir}/VSCode-linux-x64 ${VSCODE_DIR} || return 4
 }
-

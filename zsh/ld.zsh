@@ -12,4 +12,3 @@ function ldr
 {
     objdump -x $1 |grep -e RPATH -e RUNPATH
 }
-

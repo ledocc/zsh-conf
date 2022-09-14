@@ -22,7 +22,7 @@ __keepassxc__install__impl()
 
     local install_appimage_dir=${install_prefix}/install/keepassxc
     local install_bin_dir=${install_prefix}/bin
-    
+
     local app_image_name=KeePassXC-${version}-x86_64.AppImage
     local url=https://github.com/keepassxreboot/keepassxc/releases/download/${version}/${app_image_name}
     local url_digest=${url}.DIGEST
