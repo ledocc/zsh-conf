@@ -10,7 +10,10 @@ then
     return 1
 fi
 
+SHOCC__LOG_AND_DO__DEFAULT_VERBOSITY=1
 source ${shocc_include_file}
+
+
 unset shocc_include_file
 
 ledocc_work_export__dir=$(shocc__real_dirname $0)
