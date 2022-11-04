@@ -22,7 +22,13 @@ PROMPT='${last_cmd_status}─'
 if (( $+functions[virtualenv_prompt_info] )); then
   PROMPT+='$(virtualenv_prompt_info)'
 fi
-PROMPT+='${user_host}─${date}$(git_prompt_info)
+PROMPT+='${user_host}─${date}'
+
+if [[ ! -v LEDOCC__OH_MY_ZSH_THEME__DISABLE_GIT_IN_PROMPT ]]
+then
+    PROMPT+='$(git_prompt_info)'
+fi
+PROMPT+='
 ╰───${current_path}%{$reset_color%} %# '
 
 
