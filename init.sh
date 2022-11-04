@@ -8,7 +8,7 @@ THIS_SCRIPT_DIRNAME=$(basename ${THIS_SCRIPT_DIR})
 SHOCC_INCLUDE_FILE="${THIS_SCRIPT_DIR}/shocc/shocc.sh"
 if [[ ! -f "${SHOCC_INCLUDE_FILE}" ]]
 then
-    git -C THIS_SCRIPT_DIR submodule update --init
+    git -C ${THIS_SCRIPT_DIR} submodule update --init
 fi
 
 source "${SHOCC_INCLUDE_FILE}"
