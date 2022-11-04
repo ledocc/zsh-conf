@@ -2,18 +2,24 @@
 
 is_darwin=0
 is_linux=0
+is_msys=0
 
+case "$(uname -o)" in
 
-if [[ "$(uname)" == "Darwin" ]]
-then
-    is_darwin=1
-    echo I am a darwinien
-elif [[ "$(uname)" == "Linux" ]]
-then
-    is_linux=1
-    echo I am a linuxien
-fi
-
+    "Darwin")
+	is_darwin=1
+	echo "I am a darwin ! Fine !!!"
+	;;
+    "Linux")
+	is_linux=1
+	echo "I am a linux user ! Wonderfull !!!"
+	;;
+    "Msys")
+	is_msys=1
+	echo "I am a windob slave ! Poor lonesome coder ..."
+	;;
+esac
 
 export is_darwin
 export is_linux
+export is_msys
