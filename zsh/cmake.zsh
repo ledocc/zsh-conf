@@ -30,7 +30,7 @@ function cmake__install()
     TRAPEXIT()
     {
 	popd -q
-	shocc__install__delete_tmpdir ${cmake__install__tmpdir}
+	rm -rf ${cmake__install__tmpdir}
 	unset cmake__install__tmpdir
     }
 

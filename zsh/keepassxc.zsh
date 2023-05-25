@@ -22,7 +22,7 @@ __keepassxc__install__impl()
     TRAPEXIT()
     {
 	popd -q
-	shocc__install__delete_tmpdir ${__keepassxc__install__impl__tmpdir}
+	rm -rf ${cmake__install__tmpdir}
 	unset __keepassxc__install__impl__tmpdir
     }
 
