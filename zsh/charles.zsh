@@ -1,8 +1,5 @@
 
 
-export CHARLES_ROOT=${HOME}/mbin/charles
-export PATH=${CHARLES_ROOT}/bin:${PATH}
-
 CHARLES_CERT_FILENAME=charles-proxy-ssl-proxying-certificate
 
 charles__enable_certificats()

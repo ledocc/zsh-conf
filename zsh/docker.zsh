@@ -1,9 +1,5 @@
 #!/bin/zsh
 
-
-export DOCKER_MACHINE_ROOT=${HOME}/mbin/docker_machine
-export PATH=${DOCKER_MACHINE_ROOT}:${PATH}
-
 function docker__install_docker_machine()
 {
     mkdir -p ${DOCKER_MACHINE_ROOT}

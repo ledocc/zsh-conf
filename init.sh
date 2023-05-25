@@ -1,4 +1,5 @@
-#!/bin/bash
+#!/usr/bin/env bash
+
 set -e
 #set -x
 
@@ -17,35 +18,48 @@ source "${SHOCC_INCLUDE_FILE}"
 ledocc__work__make_link()
 {
     local source=$1
-    local destination=$2
+    local destination_dir=$2
+    local destination=${destination_dir}/$(basename ${source})
+
+    [[ ${source} -ef ${destination} ]] &&
+	[[ -h ${destination} ]] &&
+	return 0
 
     if [[ "$(uname)" == "Linux" ]] || [[ "$(uname -o)" == "Msys" ]]
     then
-	ln -ivsr ${THIS_SCRIPT_DIR}/${source} -t ${destination}
+	ln -ivsr ${source} -t ${destination_dir}
     fi
-    [ "$(uname)" == "Darwin" ] && ln -ivs ${THIS_SCRIPT_DIR}/${source} ${destination}
+    [ "$(uname)" == "Darwin" ] && ln -ivs ${source} ${destination_dir}
 
     return 0
 }
 
+function ledocc__work__add_source_all()
+{
+    local dst_file=$1
+    local source_all_file=$2
+
+    [ -f ${dst_file} ] || echo > ${dst_file}
+    if ! grep ${source_all_file} ${dst_file} &> /dev/null
+    then
+	shocc__log "add \"source ${source_all_file}\" on top of \"${dst_file}\"."
+	sed -i "1s#^#source ${source_all_file}\n#" ${dst_file}
+	echo "You have to source your ${dst_file}."
+    fi
+}
 
 
-if [[ "${THIS_SCRIPT_DIR}" == "${HOME}/.ledocc_work_export" ]]
+if [[ "${THIS_SCRIPT_DIR}" -ef "${HOME}/.ledocc_work_export" ]]
 then
-    LEDOCC_WORK_EXPORT_BASE_DIR="~/.ledocc_work_export"
+    LEDOCC_WORK_EXPORT_BASE_DIR="${HOME}/.ledocc_work_export"
 else
     LEDOCC_WORK_EXPORT_BASE_DIR="${THIS_SCRIPT_DIR}"
 fi
 
-[ -f ~/.zshrc ] || echo > ~/.zshrc
-if ! grep ${LEDOCC_WORK_EXPORT_BASE_DIR}/source_all.zsh ~/.zshrc
-then    
-    shocc__log "add \"source ${LEDOCC_WORK_EXPORT_BASE_DIR}/source_all.zsh\" on top of \"~/.zshrc\"."
-    sed -i "1s#^#source ${LEDOCC_WORK_EXPORT_BASE_DIR}/source_all.zsh\n#" ~/.zshrc
-    echo "You have to source your ~/.zshrc."
-fi
+ledocc__work__add_source_all ~/.zprofile ${LEDOCC_WORK_EXPORT_BASE_DIR}/source_all.profile
+ledocc__work__add_source_all ~/.zshrc ${LEDOCC_WORK_EXPORT_BASE_DIR}/source_all.zsh
 
 
-ledocc__work__make_link tmux/.tmux.conf ${HOME}
-ledocc__work__make_link tmux/.tmux ${HOME}
-ledocc__work__make_link git/.gitconfig ${HOME}
+ledocc__work__make_link ${THIS_SCRIPT_DIR}/tmux/.tmux.conf ${HOME}
+ledocc__work__make_link ${THIS_SCRIPT_DIR}/tmux/.tmux ${HOME}
+ledocc__work__make_link ${THIS_SCRIPT_DIR}/git/.gitconfig ${HOME}

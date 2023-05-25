@@ -1,12 +1,4 @@
 
-
-
-export VSCODE_DIR=${MBIN_DIR}/VSCode
-
-
-export PATH=${VSCODE_DIR}/bin:${PATH}
-
-
 vscode__install()
 {
     local archive_path=/tmp/vscode.tar.gz
