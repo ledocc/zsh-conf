@@ -55,3 +55,16 @@ conan__set_conan_user_home()
 
     export CONAN_USER_HOME=${dir}
 }
+
+conan__set_log_level()
+{
+    local log_level="critical error warn info debug"
+
+    if ! echo ${log_level} | grep -w -q $1
+    then
+	shocc__errcho "conan__log_level : invalid level \"$1\". Available levels are \"${log_level}\"."
+	return 1
+    fi
+    
+    export CONAN_LOGGING_LEVEL=$1
+}
