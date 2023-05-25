@@ -10,7 +10,7 @@ case "$(uname -o)" in
 	is_darwin=1
 	echo "I am a darwin ! Fine !!!"
 	;;
-    "Linux")
+    "GNU/Linux" | "Linux")
 	is_linux=1
 	echo "I am a linux user ! Wonderfull !!!"
 	;;
