@@ -72,5 +72,3 @@
 
 # tig section
 [tig "bind"]
-	main = = !git commit --fixup=%(commit)
-	main = <ctrl-r> !git rebase --autosquash -i %(commit)
