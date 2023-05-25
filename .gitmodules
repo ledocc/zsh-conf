@@ -7,3 +7,6 @@
 [submodule "shocc"]
 	path = shocc
 	url = git@github.com:ledocc/shocc.git
+[submodule "external/semver-tool"]
+	path = external/semver-tool
+	url = https://github.com/fsaintjacques/semver-tool.git
