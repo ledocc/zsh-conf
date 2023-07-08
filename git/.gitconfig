@@ -36,7 +36,7 @@
 [push]
 	default = simple
 [pull]
-	rebase = preserve
+	rebase = true
 [diff]
 	tool = kdiff3
         submodule = log
