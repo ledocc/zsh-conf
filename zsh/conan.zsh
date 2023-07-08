@@ -5,6 +5,8 @@ export CONAN_COLOR_DARK=1
 export CONAN_DOCKER_USE_SUDO=False
 export CONAN_PIP_COMMAND=pip3
 
+export CONAN_CMAKE_GENERATOR=Ninja
+
 
 
 function cpt__export()
@@ -54,6 +56,7 @@ conan__set_conan_user_home()
     pathchk -p "$dir"
 
     export CONAN_USER_HOME=${dir}
+    shocc__log "set conan user home at \"${CONAN_USER_HOME}\"."
 }
 
 conan__set_log_level()
@@ -65,6 +68,13 @@ conan__set_log_level()
 	shocc__errcho "conan__log_level : invalid level \"$1\". Available levels are \"${log_level}\"."
 	return 1
     fi
-    
+
     export CONAN_LOGGING_LEVEL=$1
+}
+
+
+conan__init_conan_dev()
+{
+    conan__set_conan_user_home ${HOME}/work/conan
+    export CONAN_HOOK_ERROR_LEVEL=40
 }
