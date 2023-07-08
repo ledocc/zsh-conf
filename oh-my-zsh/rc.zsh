@@ -76,6 +76,14 @@ ZSH_CUSTOM=${THIS_SCRIPT_DIR}/custom
 # Custom plugins may be added to $ZSH_CUSTOM/plugins/
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
-plugins=(git)
+plugins=(
+    colorize
+    command-not-found
+    copybuffer
+    debian
+    git
+    git-flow-avh
+    tmux
+)
 
 source ${ZSH}/oh-my-zsh.sh
