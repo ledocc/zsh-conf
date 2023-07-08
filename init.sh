@@ -27,7 +27,7 @@ ledocc__work__make_link()
 
     if [[ "$(uname)" == "Linux" ]] || [[ "$(uname -o)" == "Msys" ]]
     then
-	ln -ivsr ${source} -t ${destination_dir}
+	    ln -ivsr ${source} -t ${destination_dir}
     fi
     [ "$(uname)" == "Darwin" ] && ln -ivs ${source} ${destination_dir}
 
@@ -63,3 +63,5 @@ ledocc__work__add_source_all ~/.zshrc ${LEDOCC_WORK_EXPORT_BASE_DIR}/source_all.
 ledocc__work__make_link ${THIS_SCRIPT_DIR}/tmux/.tmux.conf ${HOME}
 ledocc__work__make_link ${THIS_SCRIPT_DIR}/tmux/.tmux ${HOME}
 ledocc__work__make_link ${THIS_SCRIPT_DIR}/git/.gitconfig ${HOME}
+ledocc__work__make_link ${THIS_SCRIPT_DIR}/emacs/elisp ${HOME}/.emacs.d
+ledocc__work__make_link ${THIS_SCRIPT_DIR}/emacs/init.el ${HOME}/.emacs.d
