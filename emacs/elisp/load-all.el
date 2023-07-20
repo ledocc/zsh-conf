@@ -1,0 +1,6 @@
+(load-file "~/.emacs.d/elisp/01-function.el")
+(load-file "~/.emacs.d/elisp/01-melpa.el")
+(load-file "~/.emacs.d/elisp/cc.el")
+(load-file "~/.emacs.d/elisp/cmake.el")
+(load-file "~/.emacs.d/elisp/custom.el")
+(load-file "~/.emacs.d/elisp/prog.el")
