@@ -5,6 +5,7 @@ source ${ledocc_work_export__zsh__dir}/00_detect_platform.zsh
 source ${ledocc_work_export__zsh__dir}/alias.zsh
 source ${ledocc_work_export__zsh__dir}/boost_test.zsh
 source ${ledocc_work_export__zsh__dir}/charles.zsh
+source ${ledocc_work_export__zsh__dir}/clear.zsh
 source ${ledocc_work_export__zsh__dir}/cmake.zsh
 source ${ledocc_work_export__zsh__dir}/coding.d/source_all.zsh
 source ${ledocc_work_export__zsh__dir}/conan.zsh
