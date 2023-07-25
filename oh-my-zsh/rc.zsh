@@ -83,6 +83,7 @@ plugins=(
     debian
     git
     git-flow-avh
+    tig
     tmux
 )
 
