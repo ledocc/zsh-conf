@@ -1,4 +1,4 @@
-#!/bin/zsh
+
 
 export CMAKE_GENERATOR=Ninja
 export CMAKE_CONFIG_TYPE=Release

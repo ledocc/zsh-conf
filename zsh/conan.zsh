@@ -1,4 +1,3 @@
-#!/bin/zsh
 
 
 export CONAN_COLOR_DARK=1

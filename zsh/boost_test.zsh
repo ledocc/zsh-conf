@@ -1,4 +1,4 @@
-#!/bin/zsh
+
 
 export BOOST_TEST_BUILD_INFO=1
 export BOOST_TEST_COLOR_OUTPUT=1

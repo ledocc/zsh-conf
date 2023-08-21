@@ -1,4 +1,3 @@
-#!/bin/zsh
 
 function docker__install_docker_machine()
 {

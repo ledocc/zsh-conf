@@ -1,4 +1,4 @@
-#!/bin/zsh
+
 
 
 CURRENT_DIR=$(shocc__real_dirname $0)

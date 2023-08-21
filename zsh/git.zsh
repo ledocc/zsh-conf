@@ -1,4 +1,3 @@
-#!/bin/zsh
 
 
 GIT_FLOW_CDMPLETION_PATH=${HOME}/mbin/git-flow-completion/git-flow-completion.zsh
