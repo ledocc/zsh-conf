@@ -24,7 +24,7 @@ if (( $+functions[virtualenv_prompt_info] )); then
 fi
 PROMPT+='${user_host}─${date}'
 
-if [[ ! -v LEDOCC__OH_MY_ZSH_THEME__DISABLE_GIT_IN_PROMPT ]]
+if [[ -z "${LEDOCC__OH_MY_ZSH_THEME__DISABLE_GIT_IN_PROMPT}" ]]
 then
     PROMPT+='$(git_prompt_info)'
 fi

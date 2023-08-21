@@ -1,6 +1,6 @@
 
 
-[[ -v LEDOCC_WORK_EXPORT__PROFILE_SOURCED ]] && return
+[[ ! -z "${LEDOCC_WORK_EXPORT__PROFILE_SOURCED}" ]] && return
 
 
 source $(dirname ${0})/source_shocc.zsh
