@@ -17,6 +17,7 @@ source ${ledocc_work_export__zsh__dir}/grep.zsh
 source ${ledocc_work_export__zsh__dir}/git.zsh
 source ${ledocc_work_export__zsh__dir}/icecream.zsh
 source ${ledocc_work_export__zsh__dir}/iwyu.zsh
+source ${ledocc_work_export__zsh__dir}/kaud.zsh
 source ${ledocc_work_export__zsh__dir}/keepassxc.zsh
 source ${ledocc_work_export__zsh__dir}/ld.zsh
 source ${ledocc_work_export__zsh__dir}/ls.zsh
