@@ -4,7 +4,7 @@
 	signingkey = A080403A11819D15
 [core]
 	autocrlf = input
-	editor = $EDITOR
+	editor = emacs -nw
 	crlf = input
 [alias]
 
