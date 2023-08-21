@@ -73,3 +73,5 @@
 
 # tig section
 [tig "bind"]
+[init]
+	defaultBranch = master
