@@ -67,7 +67,7 @@ function clear_all()
     local dir=${1:-$(pwd)}
 
     shocc__log_and_do \
-        "remove emacs' backup, vim's backup and git's '.orig' file file in $dir" \
+        "remove emacs' backup, vim's backup and git's '.orig' file in $dir" \
         find -H $dir \
             ${=__clear_emacs_save__find_opts} -o \
             ${=__clear_vim_save__find_opts} -o \
