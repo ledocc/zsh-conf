@@ -47,13 +47,14 @@ function clear_python_cache()
         find $dir \( -iname '__pycache__' -o -iname '*.pyc' \) -exec rm -vrf {} \;
 }
 
-function clear_diff_rej()
+__clear_patch_rej__find_opts='-iname *.rej -exec rm -vf {} '\;
+function clear_patch_rej()
 {
     local dir=${1:-$(pwd)}
 
     shocc__log_and_do \
-        "==>> remove diff's rejected file in $dir" \
-        find $dir -iname '*.rej' -exec rm -vf {} \;
+        "==>> remove patch's rejected file in $dir" \
+        find $dir $@ ${=__clear_git_orig__find_opts}
 }
 
 function clear_all__usage()
