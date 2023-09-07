@@ -15,3 +15,9 @@
  '(font-lock-keyword-face ((t (:foreground "blue"))))
  '(sh-heredoc ((t (:foreground "magenta" :weight bold))))
  '(smerge-markers ((t (:extend t :background "green")))))
+ )
+
+
+(setq load-path (cons (expand-file-name "~/.emacs.d/mode") load-path))
+(require 'qmake-mode)
+
