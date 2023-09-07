@@ -22,7 +22,7 @@ function kaud__sync()
 
     chmod -R g-w,g+r,o+r ${KAUD_INSTALL_DIR}
     find ${KAUD_INSTALL_DIR} \
-         -perm -u+x ! \( -perm -g+x -o -perm -o+x \) -exec chmod -v g+x,o+x {} \;
+         -perm -u+x \( ! -perm -g+x -o ! -perm -o+x \) -exec chmod -v g+x,o+x {} \;
 
     RSYNC_OPTS=( -aHcv --no-times --del )
     if p_kaud__is_LEIA_hostname
