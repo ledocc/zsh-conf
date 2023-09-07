@@ -20,7 +20,7 @@
 	abbrev-commit = rev-list --max-count 1 --abbrev-commit HEAD
 	rev-count = rev-list --count HEAD
 	shallow-clone = clone --depth 1
-    prune-merged = "!f() { git branch --merged | egrep -v \"(\\*|master|develop)\" | xargs git branch -d; }; f"
+	prune-merged = "!f() { git branch --merged | egrep -v \"(\\*|master|develop)\" | xargs git branch -d; }; f"
 #########################################
 # command w/ submodule alias
 	submodule-update = submodule update --init --recursive
