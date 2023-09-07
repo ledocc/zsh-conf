@@ -33,6 +33,7 @@
 	lga = log --graph --abbrev-commit --decorate --format=format:'%C(bold blue)%h%C(reset) - %C(dim cyan)%aD%C(reset) %C(dim green)(%ar)%C(reset) - %C(dim white)%an%C(reset)%C(reverse red)%d%C(reset)%n%w(120,4,6)%C(dim black)%B%C(reset)' --all
 	lg = log --graph --abbrev-commit --decorate --format=format:'%C(bold blue)%h%C(reset) - %C(dim cyan)%aD%C(reset) %C(dim green)(%ar)%C(reset) - %C(dim white)%an%C(reset)%C(reverse red)%d%C(reset)%n%w(120,4,6)%C(dim black)%B%C(reset)'
 	bp=' big-picture -o ${PWD##*/}.pdf; xdg-open ${PWD##*/}.pdf &'
+	permission-reset = !git diff -p -R --no-ext-diff --no-color --diff-filter=M | grep -E \"^(diff|(old|new) mode)\" --color=never | git apply
 
 [push]
 	default = simple
