@@ -22,6 +22,7 @@ source ${ledocc_work_export__zsh__dir}/keepassxc.zsh
 source ${ledocc_work_export__zsh__dir}/ld.zsh
 source ${ledocc_work_export__zsh__dir}/ls.zsh
 source ${ledocc_work_export__zsh__dir}/ninja.zsh
+source ${ledocc_work_export__zsh__dir}/permission.zsh
 source ${ledocc_work_export__zsh__dir}/umask.zsh
 source ${ledocc_work_export__zsh__dir}/semver.zsh
 source ${ledocc_work_export__zsh__dir}/tmux.d/source_all.zsh
