@@ -20,7 +20,7 @@
 	abbrev-commit = rev-list --max-count 1 --abbrev-commit HEAD
 	rev-count = rev-list --count HEAD
 	shallow-clone = clone --depth 1
-	prune-merged = "!f() { git branch --merged | egrep -v \"(\\*|master|develop)\" | xargs git branch -d; }; f"
+	prune-merged = "!f() { git branch --merged | egrep -v \"(\\\\*|master|develop)\" | xargs git branch -d; }; f"
 #########################################
 # command w/ submodule alias
 	submodule-update = submodule update --init --recursive
@@ -29,7 +29,7 @@
 	clone-all = clone --recursive
 	shallow-clone-all = clone --depth 1 --shallow-submodules --recurse-submodules
 #########################################
-#log alias
+# log alias
 	lga = log --graph --abbrev-commit --decorate --format=format:'%C(bold blue)%h%C(reset) - %C(dim cyan)%aD%C(reset) %C(dim green)(%ar)%C(reset) - %C(dim white)%an%C(reset)%C(reverse red)%d%C(reset)%n%w(120,4,6)%C(dim black)%B%C(reset)' --all
 	lg = log --graph --abbrev-commit --decorate --format=format:'%C(bold blue)%h%C(reset) - %C(dim cyan)%aD%C(reset) %C(dim green)(%ar)%C(reset) - %C(dim white)%an%C(reset)%C(reverse red)%d%C(reset)%n%w(120,4,6)%C(dim black)%B%C(reset)'
 	bp=' big-picture -o ${PWD##*/}.pdf; xdg-open ${PWD##*/}.pdf &'
