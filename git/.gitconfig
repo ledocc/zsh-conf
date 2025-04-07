@@ -6,6 +6,7 @@
 	autocrlf = input
 	editor = emacs -nw
 	crlf = input
+	pager = delta --light --diff-highlight
 [alias]
 
 #########################################
@@ -76,3 +77,7 @@
 [tig "bind"]
 [init]
 	defaultBranch = master
+[interactive]
+	diffFilter = delta --color-only --light --diff-highlight
+[delta]
+	navigate = true
