@@ -8,6 +8,7 @@ alias cmake_clang="cmake ${cmake_clang_option}"
 alias ccmake_clang="ccmake ${cmake_clang_option}"
 unset cmake_clang_option
 
+alias cwp="cmake --workflow --preset"
 
 function cmake__install()
 {
