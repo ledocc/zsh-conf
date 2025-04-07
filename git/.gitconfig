@@ -13,15 +13,35 @@
 # command alias
 	st = status
 	cm = commit
+	cm-a = commit --amend --no-edit 
+	cm-aa = commit --amend --all --no-edit
+	pf = push --force-with-lease
 	co = checkout
+	push-main = push origin main:main
 	push-master = push origin master:master
 	push-develop = push origin develop:develop
 	push-tag = push --tags
-	push-after-release = "!f() { git push-master; git push-develop; git push-tag; }; f"
+	push-after-release = \
+    "!f() \
+    { \
+        if git branch --list main | grep -e \"^\\* main$\" > /dev/null; \
+        then \
+            git push-main --tags; \
+        else \
+            git push-master --tags; \
+            git push-develop; \
+        fi; \
+        git prune-all; \
+    }; f"
 	abbrev-commit = rev-list --max-count 1 --abbrev-commit HEAD
 	rev-count = rev-list --count HEAD
 	shallow-clone = clone --depth 1
-	prune-merged = "!f() { git branch --merged | egrep -v \"(\\\\*|master|develop)\" | xargs git branch -d; }; f"
+	prune-merged = "!f() { git branch --merged | egrep -v \"(\\\\*|master|develop|main)\" | xargs git branch -d; }; f"
+	prune-all = "!f() { git fetch --prune && git prune-merged; }; f"
+	cm-a-pf = "!f() { git cm-a && git pf; }; f"
+	cm-aa-pf = "!f() { git cm-aa && git pf; }; f"
+	co-p-p = "!f() { git checkout \"$@\"; git pull; git prune-all; }; f"
+    root = rev-parse --show-toplevel
 #########################################
 # command w/ submodule alias
 	submodule-update = submodule update --init --recursive
@@ -29,6 +49,9 @@
 	co-all   = "!f() { git checkout \"$@\" && git submodule update --init --recursive; }; f"
 	clone-all = clone --recursive
 	shallow-clone-all = clone --depth 1 --shallow-submodules --recurse-submodules
+#########################################
+# command config alias
+    init-gitlab-repo = config --local --add --bool push.autoSetupRemote true
 #########################################
 # log alias
 	lga = log --graph --abbrev-commit --decorate --format=format:'%C(bold blue)%h%C(reset) - %C(dim cyan)%aD%C(reset) %C(dim green)(%ar)%C(reset) - %C(dim white)%an%C(reset)%C(reverse red)%d%C(reset)%n%w(120,4,6)%C(dim black)%B%C(reset)' --all
