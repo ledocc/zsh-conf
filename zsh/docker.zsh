@@ -10,4 +10,12 @@ function docker__install_docker_machine()
     chmod u+x ${DOCKER_MACHINE_ROOT}/docker-machine
 }
 
-alias docker__run_with_ssh_agent="docker run --volume $SSH_AUTH_SOCK:/ssh-agent --env SSH_AUTH_SOCK=/ssh-agent"
+function docker__run_with_ssh_agent
+{
+    local ssh_auth_sock=/tmp/ssh-agent.sock
+    
+    docker run \
+           --volume ${SSH_AUTH_SOCK}:${ssh_auth_sock} \
+           --env SSH_AUTH_SOCK=${ssh_auth_sock} \
+           "$@"
+}
