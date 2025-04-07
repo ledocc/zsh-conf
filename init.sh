@@ -65,3 +65,4 @@ ledocc__work__make_link ${THIS_SCRIPT_DIR}/tmux/.tmux ${HOME}
 ledocc__work__make_link ${THIS_SCRIPT_DIR}/git/.gitconfig ${HOME}
 ledocc__work__make_link ${THIS_SCRIPT_DIR}/emacs/elisp ${HOME}/.emacs.d
 ledocc__work__make_link ${THIS_SCRIPT_DIR}/emacs/init.el ${HOME}/.emacs.d
+ledocc__work__make_link ${THIS_SCRIPT_DIR}/nvim ${HOME}/.config
