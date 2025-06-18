@@ -1,5 +1,4 @@
 
-#set -x
 
 HOSTNAME=$(hostname)
 PROCESSOR=$(uname -m)
