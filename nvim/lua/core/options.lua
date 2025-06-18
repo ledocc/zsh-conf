@@ -5,8 +5,8 @@ opt.relativenumber = true -- affichage des numéros de ligne relatives à la pos
 opt.number = true -- affiche le numéro absolu de la ligne active lorsque que relativenumber est activé
 
 -- tabs & indentation
-opt.tabstop = 2 -- 2 espaces pour les tabulations
-opt.shiftwidth = 2 -- 2 espaces pour la taille des indentations
+opt.tabstop = 4 -- espaces pour les tabulations
+opt.shiftwidth = 4 -- espaces pour la taille des indentations
 opt.expandtab = true -- change les tabulations en espaces (don't feed the troll please ;) )
 opt.autoindent = true -- on garde l'indentation actuelle à la prochaine ligne
 
@@ -22,7 +22,7 @@ opt.cursorline = true -- surlignage de la ligne active
 
 -- termguicolors est nécessaire pour que les thèmes modernes fonctionnent
 opt.termguicolors = true
-opt.background = "dark" -- dark ou light en fonction de votre préférence
+opt.background = "light" -- dark ou light en fonction de votre préférence
 opt.signcolumn = "yes" -- affiche une colonne en plus à gauche pour afficher les signes (évite de décaler le texte)
 
 -- retour
@@ -44,3 +44,7 @@ opt.iskeyword:append("-") -- on traite les mots avec des - comme un seul mot
 -- affichage des caractères spéciaux
 opt.list = true
 opt.listchars:append({ nbsp = "␣", trail = "•", precedes = "«", extends = "»", tab = "> " })
+
+opt.mouse = "v"
+
+opt.completeopt = "menu,menuone,noselect"

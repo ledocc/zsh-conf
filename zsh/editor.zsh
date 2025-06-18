@@ -1,3 +1,3 @@
 
-[[ $is_linux = 1 ]] && export EDITOR="emacsclient -c"
-[[ $is_msys = 1 ]] && export EDITOR="emacs"
+[[ $is_linux = 1 ]] && export EDITOR="nvim"
+[[ $is_msys = 1 ]] && export EDITOR="nvim"

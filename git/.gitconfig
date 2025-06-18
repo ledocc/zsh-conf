@@ -4,7 +4,7 @@
 	signingkey = A080403A11819D15
 [core]
 	autocrlf = input
-	editor = emacs -nw
+	editor = nvim
 	crlf = input
 	pager = delta --light --diff-highlight
 [alias]
