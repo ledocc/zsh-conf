@@ -40,7 +40,7 @@
 	prune-all = "!f() { git fetch --prune && git prune-merged; }; f"
 	cm-a-pf = "!f() { git cm-a && git pf; }; f"
 	cm-aa-pf = "!f() { git cm-aa && git pf; }; f"
-	co-p-p = "!f() { git checkout \"$@\"; git pull; git prune-all; }; f"
+	copp = "!f() { git checkout \"$@\"; git pull; git prune-all; }; f"
     root = rev-parse --show-toplevel
 #########################################
 # command w/ submodule alias
