@@ -70,12 +70,14 @@ DISABLE_LS_COLORS="false"
 
 # Would you like to use another custom folder than $ZSH/custom?
 ZSH_CUSTOM=${THIS_SCRIPT_DIR}/custom
+export ZSH_CUSTOM
 
 # Which plugins would you like to load?
 # Standard plugins can be found in $ZSH/plugins/
 # Custom plugins may be added to $ZSH_CUSTOM/plugins/
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
+#
 plugins=(
     colorize
     command-not-found
@@ -83,8 +85,13 @@ plugins=(
     debian
     git
     git-flow-avh
+    poetry
     tig
     tmux
+    zsh-autosuggestions
 )
+
+fpath+=${ZSH_CUSTOM}/plugins/zsh-completions/src
+autoload -U compinit && compinit
 
 source ${ZSH}/oh-my-zsh.sh
