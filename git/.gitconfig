@@ -13,7 +13,7 @@
 # command alias
 	st = status
 	cm = commit
-	cm-a = commit --amend --no-edit 
+	cm-a = commit --amend --no-edit
 	cm-aa = commit --amend --all --no-edit
 	pf = push --force-with-lease
 	co = checkout
@@ -21,10 +21,21 @@
 	push-master = push origin master:master
 	push-develop = push origin develop:develop
 	push-tag = push --tags
+    main-branch = \
+    "!f() \
+    { \
+        if ! git config list --local | grep ledocc.main-branch > /dev/null; \
+        then \
+            main_branch=$(git remote show origin | sed -n \"/HEAD branch/s/.*: //p\"); \
+            git config set --local ledocc.main-branch \"${main_branch}\"; \
+        fi; \
+        git config get --local ledocc.main-branch; \
+    }; f"
+    unset-main-branch = config unset --local ledocc.main-branch
 	push-after-release = \
     "!f() \
     { \
-        if git branch --list main | grep -e \"^\\* main$\" > /dev/null; \
+        if [[ \"$(git main-branch)\" == "main" ]]; \
         then \
             git push-main --tags; \
         else \
@@ -40,7 +51,7 @@
 	prune-all = "!f() { git fetch --prune && git prune-merged; }; f"
 	cm-a-pf = "!f() { git cm-a && git pf; }; f"
 	cm-aa-pf = "!f() { git cm-aa && git pf; }; f"
-	copp = "!f() { git checkout \"$@\"; git pull; git prune-all; }; f"
+	copp = "!f() { git checkout $(git main-branch); git pull; git prune-all; }; f"
     root = rev-parse --show-toplevel
 #########################################
 # command w/ submodule alias
@@ -104,4 +115,7 @@
 [interactive]
 	diffFilter = delta --color-only --light --diff-highlight
 [delta]
-	navigate = true
+    navigate = true
+
+[credential]
+	helper = store
