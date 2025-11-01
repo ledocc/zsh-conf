@@ -21,7 +21,7 @@ require("lazy").setup({ { import = "plugins" }, { import = "plugins.lsp" } }, {
 	-- lualine va se charger de nous afficher un icône
 	checker = {
 		enabled = true,
-		notify = true,
+		notify = false,
 	},
 	-- thème utilisé lors de l'installation de plugins
 	install = { colorscheme = { "solarized" } },
