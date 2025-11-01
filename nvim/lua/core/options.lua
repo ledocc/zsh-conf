@@ -1,9 +1,10 @@
 local opt = vim.opt -- raccourci pour un peu plus de concision
 
+-- change le repertoire courant au fichier actuellement édité
 opt.autochdir = true
 
 -- numéros de ligne
-opt.relativenumber = true -- affichage des numéros de ligne relatives à la position actuelle du curseur
+opt.relativenumber = false -- affichage des numéros de ligne relatives à la position actuelle du curseur
 opt.number = true -- affiche le numéro absolu de la ligne active lorsque que relativenumber est activé
 
 -- tabs & indentation
