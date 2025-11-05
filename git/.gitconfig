@@ -27,7 +27,10 @@
         if ! git config list --local | grep ledocc.main-branch > /dev/null; \
         then \
             main_branch=$(git remote show origin | sed -n \"/HEAD branch/s/.*: //p\"); \
-            git config set --local ledocc.main-branch \"${main_branch}\"; \
+            if test -n \"${main_branch}\"; \
+            then \
+                git config set --local ledocc.main-branch \"${main_branch}\"; \
+            fi; \
         fi; \
         git config get --local ledocc.main-branch; \
     }; f"
