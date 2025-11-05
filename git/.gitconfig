@@ -16,6 +16,8 @@
 	cm-a = commit --amend --no-edit
 	cm-aa = commit --amend --all --no-edit
 	pf = push --force-with-lease
+	pmr = push --force-with-lease -o merge_request.create
+	pfmr = push --force-with-lease -o merge_request.create
 	co = checkout
 	push-main = push origin main:main
 	push-master = push origin master:master
