@@ -25,25 +25,10 @@ keymap("i", "<S-Up>", "<Esc>:m -2<CR>==gi", { desc = "Déplace le texte sélecti
 -- déplace le texte sélectionné vers le bas en mode insert
 keymap("i", "<S-Down>", "<Esc>:m +1<CR>==gi", { desc = "Déplace le texte sélectionné vers le bas" })
 
--- I déplace le texte sélectionné vers le haut en mode visuel bloc (activé avec V)
--- keymap(
--- 	"x",
--- 	"<S-i>",
--- 	":move '<-2<CR>gv-gv",
--- 	{ desc = "Déplace le texte sélectionné vers le haut en mode visuel bloc" }
--- )
--- K déplace le texte sélectionné vers le bas en mode visuel (activé avec V)
--- keymap(
--- 	"x",
--- 	"<S-k>",
--- 	":move '>+1<CR>gv-gv",
--- 	{ desc = "Déplace le texte sélectionné vers le bas en mode visuel bloc" }
--- )
-
 -- Changement de fenêtre avec Ctrl + déplacement uniquement au lieu de Ctrl-w + déplacement
 keymap("n", "<C-Left>", "<C-w>h", { desc = "Déplace le curseur dans la fenêtre de gauche" })
-keymap("n", "<C-j>", "<C-w>j", { desc = "Déplace le curseur dans la fenêtre du bas" })
-keymap("n", "<C-k>", "<C-w>k", { desc = "Déplace le curseur dans la fenêtre du haut" })
+keymap("n", "<C-Down>", "<C-w>j", { desc = "Déplace le curseur dans la fenêtre du bas" })
+keymap("n", "<C-Up>", "<C-w>k", { desc = "Déplace le curseur dans la fenêtre du haut" })
 keymap("n", "<C-Right>", "<C-w>l", { desc = "Déplace le curseur dans la fenêtre droite" })
 
 -- Navigation entre les buffers
