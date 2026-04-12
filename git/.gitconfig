@@ -17,7 +17,7 @@
 	cm-aa = commit --amend --all --no-edit
 	pf = push --force-with-lease
 	pmr = push --force-with-lease -o merge_request.create
-	pfmr = push --force-with-lease -o merge_request.create
+	pmra = push --force-with-lease -o merge_request.create -o merge_request.auto_merge
 	co = checkout
 	ri = rebase --interactive
 	rc = rebase --continue
