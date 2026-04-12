@@ -91,7 +91,4 @@ plugins=(
     zsh-autosuggestions
 )
 
-fpath+=${ZSH_CUSTOM}/plugins/zsh-completions/src
-autoload -U compinit && compinit
-
 source ${ZSH}/oh-my-zsh.sh
