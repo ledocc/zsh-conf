@@ -6,7 +6,7 @@
 	autocrlf = input
 	editor = nvim
 	crlf = input
-	pager = delta --light --diff-highlight
+	pager = delta
 [alias]
 
 #########################################
@@ -118,9 +118,10 @@
 [init]
 	defaultBranch = master
 [interactive]
-	diffFilter = delta --color-only --light --diff-highlight
+	diffFilter = delta --color-only
 [delta]
     navigate = true
-
+    light = true
+    diff-highlight = false
 [credential]
 	helper = store
