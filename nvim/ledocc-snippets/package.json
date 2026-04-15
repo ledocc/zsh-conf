@@ -1,0 +1,31 @@
+{
+    "name": "ledocc-snippets",
+    "engines": {
+        "vscode": "^1.11.0"
+    },
+    "contributes": {
+        "snippets": [
+            {
+                "language": [
+                    "shellscript",
+                    "shell",
+                    "sh",
+                    "zsh"
+                ],
+                "path": "./snippets/shell.json"
+            },
+            {
+                "language": "cpp",
+                "path": "./snippets/cpp.json"
+            },
+            {
+                "language": "cppdoc",
+                "path": "./snippets/cppdoc.json"
+            },
+            {
+                "language": "cmake",
+                "path": "./snippets/cmake.json"
+            }
+        ]
+    }
+}

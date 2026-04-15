@@ -1,0 +1,16 @@
+{
+    "vscode-snippet": {
+        "description": "add a vscode-snippet",
+        "scope": "json",
+        "prefix": "vscode-snippet",
+        "body": [
+            "\"${1:name}\" : {",
+            "    \"description\": \"${2}\",",
+            "    \"scope\": \"${3}\",",
+            "    \"prefix\": \"${4}\",",
+            "    \"body\": [",
+            "    ]",
+            "}"
+        ]
+    }
+}

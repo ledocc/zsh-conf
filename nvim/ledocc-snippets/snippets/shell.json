@@ -1,0 +1,66 @@
+{
+    "head_script": {
+        "prefix": "start_script",
+        "body": [
+            "#!/usr/bin/env bash",
+            "",
+            "set -eu",
+            "set -o pipefail",
+            "set -o posix",
+            "",
+            "THIS_SCRIPT_NAME=$(basename \"${0}\")",
+            "THIS_SCRIPT_DIR=$(dirname \"$(realpath \"${0}\")\")",
+            ""
+        ]
+    },
+    "usage function": {
+        "prefix": "usage",
+        "body": [
+            "function usage()",
+            "{",
+            "    echo \"Usage: ${THIS_SCRIPT_NAME} [options]",
+            "    echo",
+            "    echo \"${THIS_SCRIPT_NAME}\" does ...",
+            "    echo",
+            "    echo \"Options:\"",
+            "    echo",
+            "    echo \"    -h,--help              display this help and exit\"",
+            "    echo \"    -v,--version           output version information and exit\"",
+            "    echo",
+            "}"
+        ]
+    },
+    "parse_opt": {
+        "prefix": "parse_opt",
+        "body": [
+            "TEMP=$(getopt --options \"h,v\" --longoptions \"help,version\" -n \"$(basename \"$0\")\" -- \"$@\")",
+            "eval set -- \"$TEMP\"",
+            "",
+            "while true; do",
+            "        -h | --help)",
+            "            usage",
+            "            exit 0",
+            "            ;;",
+            "        -v | --version)",
+            "            echo ${VERSION}",
+            "            exit 0",
+            "            ;;",
+            "        --)",
+            "            shift",
+            "            break",
+            "            ;;",
+            "        *)",
+            "            echo \"Internal error!\"",
+            "            exit 1",
+            "            ;;",
+            "    esac",
+            "done"
+        ]
+    },
+    "separator": {
+        "prefix": "----",
+        "body": [
+            "##------------------------------------------------------------------------------------------------##"
+        ]
+    }
+}
