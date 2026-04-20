@@ -25,6 +25,10 @@
             {
                 "language": "cmake",
                 "path": "./snippets/cmake.json"
+            },
+            {
+                "language": "python",
+                "path": "./snippets/python.json"
             }
         ]
     }
