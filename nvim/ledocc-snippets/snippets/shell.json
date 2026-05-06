@@ -8,8 +8,8 @@
             "set -o pipefail",
             "set -o posix",
             "",
-            "THIS_SCRIPT_NAME=$(basename \"${0}\")",
-            "THIS_SCRIPT_DIR=$(dirname \"$(realpath \"${0}\")\")",
+            "THIS_SCRIPT_NAME=$(basename \"\\${0}\")",
+            "THIS_SCRIPT_DIR=$(dirname \"\\$(realpath \"\\${0}\")\")",
             ""
         ]
     },
@@ -33,16 +33,18 @@
     "parse_opt": {
         "prefix": "parse_opt",
         "body": [
-            "TEMP=$(getopt --options \"h,v\" --longoptions \"help,version\" -n \"$(basename \"$0\")\" -- \"$@\")",
-            "eval set -- \"$TEMP\"",
+            "TEMP=$(getopt --options \"h,v\" --longoptions \"help,version\" -n \"$(basename \"\\$0\")\" -- \"\\$@\")",
+            "eval set -- \"\\$TEMP\"",
             "",
-            "while true; do",
+            "while true",
+            "do",
+            "    case \"\\$1\" in",
             "        -h | --help)",
             "            usage",
             "            exit 0",
             "            ;;",
             "        -v | --version)",
-            "            echo ${VERSION}",
+            "            echo \"\\${VERSION}\"",
             "            exit 0",
             "            ;;",
             "        --)",
